@@ -1,0 +1,18 @@
+Search runs 2026-12-25, all with nice -n 10, shared-CPU throttled.
+Compile: gcc -O2 -o search_pair search_pair.c -lm
+         gcc -O2 -o search_ordered search_ordered.c -lm
+
+$ timeout 60 ./search_pair 2026
+restart 0 k=98 ... restart 3 k=92 ... restart 37 k=86 ...
+restart 45 k=82 ...
+restart 324 k=77 B: 1 13 20 22 53 54 59 76 C: 1 4 12 28 48 63 73 77
+(timed out)
+
+Fixed-K variant (marks capped at K), seed 555, 35 s each:
+K=76, K=74, K=72: no witness found (non-result, not a lower bound).
+
+$ timeout 60 ./search_ordered 31415
+restart 239 k=87 B: 1 3 7 25 35 48 77 86 C: 6 20 23 31 50 66 86 87
+(timed out; C then shifted down by 1, still ordered, giving k=86)
+
+Witnesses packaged in witness.txt. Exact L2_pair(8)/L2_ord(8) not claimed.
